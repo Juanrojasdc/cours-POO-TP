@@ -32,3 +32,47 @@ declare(strict_types=1);
  */
 
 // Votre code ici.
+class JeuVideo extends Document implements Empruntable
+{
+    public function __construct(
+        string $titre,
+        int $annee,
+        private string $plateforme,
+        private int $pegi
+    ) {
+        parent::__construct($titre, $annee);
+    }
+
+    public function getPlateforme(): string
+    {
+        return $this->plateforme;
+    }
+
+    public function getPegi(): int
+    {
+        return $this->pegi;
+    }
+
+    public function getDescription(): string
+    {
+        return sprintf(
+            '%s (%d) — %s — PEGI %d',
+            $this->titre,
+            $this->annee,
+            $this->plateforme,
+            $this->pegi
+        );
+    }
+
+    // --- Contrat Empruntable ---
+
+    public function emprunter(): void
+    {
+        $this->disponible = false;
+    }
+
+    public function rendre(): void
+    {
+        $this->disponible = true;
+    }
+}

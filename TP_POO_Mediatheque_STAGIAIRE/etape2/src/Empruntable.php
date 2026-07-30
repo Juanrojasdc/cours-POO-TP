@@ -26,9 +26,13 @@ interface Empruntable
 
     // TODO 1 : votre déclaration ici
 
+    public function emprunter(): void;
+
     /**
      * TODO 2 — Déclarez de même la signature de la méthode rendre().
      */
 
     // TODO 2 : votre déclaration ici
+
+    public function rendre(): void;
 }

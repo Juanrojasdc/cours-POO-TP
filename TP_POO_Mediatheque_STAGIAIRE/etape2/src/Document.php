@@ -41,9 +41,12 @@ abstract class Document
         return $this->disponible;
     }
 
+
+    abstract public function getDescription(): string;
     /**
      * TODO 1 — Déclarez ici une méthode ABSTRAITE nommée getDescription()
      * qui retourne une string.
+     * 
      *
      * Rappel de syntaxe : une méthode abstraite n'a PAS de corps.
      * Elle se termine par un point-virgule, pas par des accolades.

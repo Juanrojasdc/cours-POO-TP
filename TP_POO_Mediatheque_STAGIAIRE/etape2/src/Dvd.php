@@ -32,3 +32,49 @@ declare(strict_types=1);
  */
 
 // Votre code ici.
+
+
+class Dvd extends Document implements Empruntable
+{
+    public function __construct(
+        string $titre,
+        int $annee,
+        private string $realisateur,
+        private int $duree
+    ) {
+        parent::__construct($titre, $annee);
+    }
+
+    public function getRealisateur(): string
+    {
+        return $this->realisateur;
+    }
+
+    public function getDuree(): int
+    {
+        return $this->duree;
+    }
+
+    public function getDescription(): string
+    {
+        return sprintf(
+            '%s (%d), réalisé par %s — %d min',
+            $this->titre,
+            $this->annee,
+            $this->realisateur,
+            $this->duree
+        );
+    }
+
+    // --- Contrat Empruntable ---
+
+    public function emprunter(): void
+    {
+        $this->disponible = false;
+    }
+
+    public function rendre(): void
+    {
+        $this->disponible = true;
+    }
+}
